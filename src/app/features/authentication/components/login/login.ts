@@ -17,7 +17,7 @@ export class Login {
   loading = false;
   error: string | null = null;
 
-  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {
+  constructor(readonly fb: FormBuilder, readonly authService: AuthService, readonly router: Router) {
     this.form = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]],
       password: ['', [Validators.required, Validators.minLength(6)]]

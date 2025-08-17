@@ -32,7 +32,7 @@ export class AuthUtils {
     }
 
     // Check if the token is expired
-    return !(date.valueOf() > new Date().valueOf() + offsetSeconds * 1000);
+    return date.valueOf() <= new Date().valueOf() + offsetSeconds * 1000;
   }
 
   /**

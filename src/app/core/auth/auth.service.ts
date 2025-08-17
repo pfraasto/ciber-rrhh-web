@@ -7,7 +7,7 @@ import {AuthUtils} from './auth.utils';
 @Injectable({providedIn: 'root'})
 export class AuthService {
   private _authenticated: boolean = false;
-  private _httpClient = inject(HttpClient);
+  readonly _httpClient = inject(HttpClient);
   private readonly baseUrl = environment.apiUrl;
   private refreshTimer: any;
 

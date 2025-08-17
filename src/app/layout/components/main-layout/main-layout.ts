@@ -35,20 +35,9 @@ export class MainLayoutComponent {
   navItems = signal<NavItem[]>([
     {label: 'Dashboard', path: '/dashboard', icon: 'M3 12l2-2 4 4L21 4l2 2L9 20 3 14z'},
     {
-      label: 'Usuarios',
-      path: '/users',
+      label: 'Empleado',
+      path: '/empleado',
       icon: 'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5.33 0-8 2.67-8 6v2h16v-2c0-3.33-2.67-6-8-6Z'
-    },
-    {label: 'Reportes', path: '/reports', icon: 'M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z'},
-    {
-      label: 'Documentos',
-      path: '/documents',
-      icon: 'M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1v5h5'
-    },
-    {
-      label: 'Configuración',
-      path: '/settings',
-      icon: 'M12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4Zm8 4 2-1-2-3-2 1a6.9 6.9 0 0 0-1.2-.7l-.3-2h-4l-.3 2a6.9 6.9 0 0 0-1.2.7l-2-1-2 3 2 1a7.6 7.6 0 0 0 0 1.4l-2 1 2 3 2-1a6.9 6.9 0 0 0 1.2.7l.3 2h4l.3-2a6.9 6.9 0 0 0 1.2-.7l2 1 2-3-2-1a7.6 7.6 0 0 0 0-1.4Z'
     }
   ]);
 
@@ -69,8 +58,8 @@ export class MainLayoutComponent {
   ];
 
   constructor(
-    private router: Router,
-    private authService: AuthService,
+    readonly router: Router,
+    readonly authService: AuthService,
   ) {
   }
 

@@ -1,6 +1,6 @@
 <div class="min-h-dvh bg-gray-50 text-gray-900">
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b shadow-sm">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur border-b shadow-sm">
     <div class="mx-auto w-full max-w-7xl px-3 md:px-6 lg:px-8">
       <div class="flex h-16 items-center gap-2">
         <div class="flex items-center gap-2">
@@ -65,13 +65,13 @@
     </div>
   </header>
 
-  <div class="flex">
+  <div class="flex pt-16">
     <!-- Sidebar -->
     <aside
-      class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r transition-transform md:static md:translate-x-0"
+      class="fixed top-16 left-0 bottom-0 z-40 w-64 bg-white border-r transition-transform md:translate-x-0"
       [class.-translate-x-full]="!sidebarOpen()"
       [class.translate-x-0]="sidebarOpen()">
-      <nav class="flex flex-col gap-1 p-3">
+      <nav class="flex flex-col gap-1 p-3 h-full overflow-y-auto">
         @for (item of navItems(); track item.path) {
           <a
             [routerLink]="item.path"
@@ -79,7 +79,7 @@
             class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-gray-100"
             (click)="closeSidebar()">
             <span
-              class="h-9 w-9 rounded-lg bg-gray-100 flex items-center justify-center group-[.router-link-active]:bg-gray-800">
+              class="h-9 w-9 rounded-lg bg-gray-400 flex items-center justify-center group-[.router-link-active]:bg-gray-800">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
                 <path [attr.d]="item.icon"/>
               </svg>
@@ -91,11 +91,17 @@
     </aside>
 
     @if (sidebarOpen()) {
-      <div class="fixed inset-0 z-30 bg-black/40 md:hidden" (click)="closeSidebar()"></div>
+      <button class="fixed inset-0 z-30 bg-black/40 md:hidden"
+              (click)="closeSidebar()"
+              (keydown.enter)="closeSidebar()"
+              (keydown.escape)="closeSidebar()"
+              tabindex="0"
+              aria-label="Cerrar menú lateral">
+      </button>
     }
 
     <!-- Main -->
-    <main class="flex-1 min-h-[calc(100dvh-64px)]">
+    <main class="flex-1 md:ml-64">
       <div class="md:border-l">
         <div class="max-w-7xl mx-auto px-4 pb-10">
           <router-outlet/>
