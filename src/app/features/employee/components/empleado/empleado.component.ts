@@ -1,6 +1,7 @@
 import {Component, computed, inject, OnInit, signal} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {EmployeeService} from '../../services/employee.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-empleado',
@@ -12,6 +13,7 @@ export class EmpleadoComponent implements OnInit {
   Math = Math;
 
   readonly service = inject(EmployeeService);
+  readonly router = inject(Router);
 
   // Estado simplificado
   empleados = signal<Empleado[]>([]);
@@ -69,4 +71,7 @@ export class EmpleadoComponent implements OnInit {
   trackByEmpleadoId = (_: number, empleado: Empleado) => empleado.empleadoId;
   trackByPagina = (_: number, pagina: number) => pagina;
 
+  nuevoEmpleado(): void {
+    this.router.navigate(['/empleado/nuevo']);
+  }
 }

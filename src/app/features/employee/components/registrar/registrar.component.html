@@ -1,0 +1,220 @@
+<div class="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10">
+  <h2 class="text-2xl font-bold text-center mb-4">Datos de Empleado</h2>
+  <form [formGroup]="empleadoForm" (ngSubmit)="onSubmit()">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Nombres -->
+      <div>
+        <label for="nombres" class="block text-sm font-medium text-gray-700">Nombres</label>
+        <input formControlName="nombres" id="nombres" type="text"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('nombres')?.invalid && empleadoForm.get('nombres')?.touched) {
+          <div class="text-red-500 text-sm">
+            El campo Nombres es obligatorio
+          </div>
+        }
+      </div>
+
+      <!-- Apellidos -->
+      <div>
+        <label for="apellidos" class="block text-sm font-medium text-gray-700">Apellidos</label>
+        <input formControlName="apellidos" id="apellidos" type="text"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('apellidos')?.invalid && empleadoForm.get('apellidos')?.touched) {
+          <div class="text-red-500 text-sm">
+            El campo Apellidos es obligatorio
+          </div>
+        }
+      </div>
+
+      <!-- Documento -->
+      <div>
+        <label for="documento" class="block text-sm font-medium text-gray-700">Documento</label>
+        <input formControlName="documento" id="documento" type="text"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('documento')?.invalid && empleadoForm.get('documento')?.touched) {
+          <div class="text-red-500 text-sm">
+            El campo Documento es obligatorio
+          </div>
+        }
+        @if (mesajeError()) {
+          <span class="text-red-500 text-sm">{{ mesajeError() }}</span>
+        }
+      </div>
+
+      <!-- Tipo de Documento -->
+      <div>
+        <label for="tipoDocumento" class="block text-sm font-medium text-gray-700">Tipo de Documento</label>
+        <select formControlName="tipoDocumento" id="tipoDocumento"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+          <option value="DNI">DNI</option>
+          <option value="PASAPORTE">PASAPORTE</option>
+          <option value="CARNET_EXTRANJERIA">CARNET EXTRANJERIA</option>
+        </select>
+      </div>
+
+      <!-- Fecha de Nacimiento -->
+      <div>
+        <label for="fechaNacimiento" class="block text-sm font-medium text-gray-700">Fecha de Nacimiento</label>
+        <input formControlName="fechaNacimiento" id="fechaNacimiento" type="date"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('fechaNacimiento')?.invalid && empleadoForm.get('fechaNacimiento')?.touched) {
+          <div class="text-red-500 text-sm">
+            La fecha de nacimiento es obligatoria
+          </div>
+        }
+      </div>
+
+      <!-- Género -->
+      <div>
+        <label for="genero" class="block text-sm font-medium text-gray-700">Género</label>
+        <select formControlName="genero" id="genero"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+          <option value="OTRO">Otro</option>
+        </select>
+      </div>
+
+      <!-- Estado Civil -->
+      <div>
+        <label for="estadoCivil" class="block text-sm font-medium text-gray-700">Estado Civil</label>
+        <select formControlName="estadoCivil" id="estadoCivil"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+          <option value="SOLTERO">Soltero</option>
+          <option value="CASADO">Casado</option>
+          <option value="DIVORCIADO">Divorciado</option>
+          <option value="VIUDO">Viudo</option>
+        </select>
+      </div>
+
+      <!-- Teléfono -->
+      <div>
+        <label for="telefono" class="block text-sm font-medium text-gray-700">Teléfono</label>
+        <input formControlName="telefono" id="telefono" type="text"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('telefono')?.invalid && empleadoForm.get('telefono')?.touched) {
+          <div class="text-red-500 text-sm">
+            El teléfono es obligatorio y debe tener 9 dígitos
+          </div>
+        }
+      </div>
+
+      <!-- Email Personal -->
+      <div>
+        <label for="emailPersonal" class="block text-sm font-medium text-gray-700">Email Personal</label>
+        <input formControlName="emailPersonal" id="emailPersonal" type="email"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('emailPersonal')?.invalid && empleadoForm.get('emailPersonal')?.touched) {
+          <div class="text-red-500 text-sm">
+            @if (empleadoForm.get('emailPersonal')?.errors?.['required']) {
+              El email personal es obligatorio
+            }
+            @if (empleadoForm.get('emailPersonal')?.errors?.['email']) {
+              El formato del email no es válido
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Email Corporativo -->
+      <div>
+        <label for="emailCorporativo" class="block text-sm font-medium text-gray-700">Email Corporativo</label>
+        <input formControlName="emailCorporativo" id="emailCorporativo" type="email"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('emailCorporativo')?.invalid && empleadoForm.get('emailCorporativo')?.touched) {
+          <div class="text-red-500 text-sm">
+            @if (empleadoForm.get('emailCorporativo')?.errors?.['required']) {
+              El email corporativo es obligatorio
+            }
+            @if (empleadoForm.get('emailCorporativo')?.errors?.['email']) {
+              El formato del email no es válido
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Cargo -->
+      <div>
+        <label for="cargoId" class="block text-sm font-medium text-gray-700">Cargo</label>
+        <select formControlName="cargoId" id="cargoId"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+          <option value="" disabled>Seleccionar cargo</option>
+          @for (c of cargos; track c.id) {
+            <option [value]="c.id">
+              {{ c.nombre }} - S/. {{ c.salarioBase }}
+            </option>
+          } @empty {
+            <option value="" disabled>No hay cargos disponibles</option>
+          }
+        </select>
+        @if (empleadoForm.get('cargoId')?.invalid && empleadoForm.get('cargoId')?.touched) {
+          <div class="text-red-500 text-sm">
+            Debe seleccionar un cargo
+          </div>
+        }
+      </div>
+
+      <!-- Departamento -->
+      <div>
+        <label for="departamentoId" class="block text-sm font-medium text-gray-700">Departamento</label>
+        <select formControlName="departamentoId" id="departamentoId"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+          <option value="" disabled>Seleccionar departamento</option>
+          @for (d of departamentos; track d.departamentoId) {
+            <option [value]="d.departamentoId">
+              {{ d.codigo }} - {{ d.nombre }}
+            </option>
+          } @empty {
+            <option value="" disabled>No hay departamentos disponibles</option>
+          }
+        </select>
+        @if (empleadoForm.get('departamentoId')?.invalid && empleadoForm.get('departamentoId')?.touched) {
+          <div class="text-red-500 text-sm">
+            Debe seleccionar un departamento
+          </div>
+        }
+      </div>
+
+      <!-- Dirección -->
+      <div>
+        <label for="direccion" class="block text-sm font-medium text-gray-700">Dirección</label>
+        <input formControlName="direccion" id="direccion" type="text"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('direccion')?.invalid && empleadoForm.get('direccion')?.touched) {
+          <div class="text-red-500 text-sm">
+            La dirección es obligatoria y debe tener al menos 10 caracteres
+          </div>
+        }
+      </div>
+
+      <!-- Fecha de Ingreso -->
+      <div>
+        <label for="fechaIngreso" class="block text-sm font-medium text-gray-700">Fecha de Ingreso</label>
+        <input formControlName="fechaIngreso" id="fechaIngreso" type="date"
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+        @if (empleadoForm.get('fechaIngreso')?.invalid && empleadoForm.get('fechaIngreso')?.touched) {
+          <div class="text-red-500 text-sm">
+            La fecha de ingreso es obligatoria
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="flex space-x-2 justify-center mt-6">
+      <!-- Botón de Registrar Empleado -->
+      <button type="submit"
+              class="flex-1 px-4 py-2 bg-indigo-600 text-white font-semibold rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:bg-indigo-300 disabled:cursor-not-allowed transition-colors"
+              [disabled]="empleadoForm.invalid">
+        Registrar Empleado
+      </button>
+
+      <!-- Botón de Cancelar -->
+      <button type="button" (click)="onCancel()"
+              class="flex-1 px-4 py-2 bg-gray-600 text-white font-semibold rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

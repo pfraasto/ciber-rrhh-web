@@ -13,4 +13,7 @@ export class EmployeeService {
     return this._httpClient.get<ApiResponse>(`${this.baseUrl}/api/empleados?pagina=${paginaActual}&tamanio=${tamanio}`);
   }
 
+  saveEmployee(empleado: any): Observable<any> {
+    return this._httpClient.post<any>(`${this.baseUrl}/api/empleados`, empleado);
+  }
 }
